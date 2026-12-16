@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
@@ -21,14 +22,20 @@ public class ShootAuto extends LinearOpMode {
         waitForStart();
         if (isStopRequested()) return;
 
+        ElapsedTime timer = new ElapsedTime();
+
         // Spin up the flywheel with the gate closed
-        shooter.shoot();
-        sleep(SPIN_UP_TIME_MS);
+        while (opModeIsActive() && timer.milliseconds() < SPIN_UP_TIME_MS) {
+            shooter.shoot();
+        }
 
         // Open the gate and feed balls into the flywheel
         transfer.open();
         intake.in();
-        sleep(SHOOT_TIME_MS);
+        timer.reset();
+        while (opModeIsActive() && timer.milliseconds() < SHOOT_TIME_MS) {
+            shooter.shoot(); // keep re-reading battery voltage as it sags
+        }
 
         // Shut everything down
         intake.stop();
