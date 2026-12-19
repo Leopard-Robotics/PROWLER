@@ -11,7 +11,7 @@ public class Intake {
         li = hardwareMap.get(DcMotor.class, "li");
         ri = hardwareMap.get(DcMotor.class, "ri");
 
-        li.setDirection(DcMotorSimple.Direction.FORWARD);
+        li.setDirection(DcMotorSimple.Direction.REVERSE);
         ri.setDirection(DcMotorSimple.Direction.REVERSE);
 
         li.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
